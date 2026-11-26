@@ -65,7 +65,7 @@
       "type": "stat",
       "id": 1,
       "title": "Заряд",
-      "description": "SOC з JK BMS",
+      "description": "SOC з JK BMS і запас енергії: залишок ємності (А·год) × напруга батареї",
       "datasource": {
         "type": "influxdb",
         "uid": "PBDC07BC01591819D"
@@ -85,6 +85,17 @@
           "refId": "A",
           "rawQuery": true,
           "query": "SELECT mean(\"soc\") AS \"Заряд\" FROM \"bms\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
+          "resultFormat": "time_series",
+          "alias": "$col"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "PBDC07BC01591819D"
+          },
+          "refId": "B",
+          "rawQuery": true,
+          "query": "SELECT mean(\"capacity_remaining\") * mean(\"voltage\") / 1000 AS \"Енергія\" FROM \"bms\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
           "resultFormat": "time_series",
           "alias": "$col"
         }
@@ -122,7 +133,36 @@
             }
           ]
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Енергія"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "suffix: кВт·год"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "text",
+                      "value": null
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "reduceOptions": {

@@ -188,6 +188,10 @@ FORECAST_TX = [{"id": "seriesToRows", "options": {}},
                {"id": "filterByValue", "options": {"type": "exclude", "match": "any", "filters": [
                    {"fieldName": "Value", "config": {"id": "lower", "options": {"value": 0}}}]}}]
 Q_GRID = f'SELECT max("ac") AS "Мережа" {LOGS} GROUP BY time($__interval) fill(previous)'
+# Запас енергії в батареї: залишок ємності (А·год) × напруга (В) / 1000 = кВт·год
+Q_ENERGY = f'SELECT last("capacity_remaining") * last("voltage") / 1000 AS "Енергія" {BMS}'
+Q_ENERGY_TS = (f'SELECT mean("capacity_remaining") * mean("voltage") / 1000 AS "Енергія" {BMS} '
+               'GROUP BY time($__interval) fill(null)')
 Q_DELTA = f'SELECT max("cell_delta") * 1000 AS "Розбаланс" {BMS} GROUP BY time($__interval) fill(null)'
 
 SUB_E = ('(SELECT non_negative_difference(last("discharge")) AS d, max("ac") AS ac FROM "logs" '
@@ -199,6 +203,7 @@ SUB_B = '(SELECT mean("power") AS p FROM "bms" WHERE $timeFilter GROUP BY time(1
 Q_B_IN = f'SELECT sum("p") / 60000 AS "Заряджено" FROM {SUB_B} WHERE "p" > 0 AND $timeFilter GROUP BY time(1d) fill(0) {TZ}'
 Q_B_OUT = f'SELECT sum("p") / -60000 AS "Розряджено" FROM {SUB_B} WHERE "p" < 0 AND $timeFilter GROUP BY time(1d) fill(0) {TZ}'
 
+OV_ENERGY = ov_name("Енергія", prop("unit", U_KWH), prop("decimals", 1), prop("thresholds", steps((TEXT, None))))
 THR_SOC = steps((S_CRIT, None), (S_WARN, 20), (TEXT, 35))
 THR_HOURS = steps((S_CRIT, None), (S_WARN, 3), (TEXT, 6))
 THR_DELTA = steps((TEXT, None), (S_WARN, 20), (S_CRIT, 50))
@@ -228,8 +233,10 @@ def kpi_row(y, h=4):
     """6 плиток «зараз» в один ряд (на телефоні кожна стає на всю ширину — тому там інший макет)."""
     w = 4
     return [
-        stat("Заряд", (0, y, w, h), qs(f'SELECT mean("soc") AS "Заряд" {BMS} GROUP BY time($__interval) fill(null)'),
-             "percent", thr=THR_SOC, desc="SOC з JK BMS"),
+        stat("Заряд", (0, y, w, h),
+             qs(f'SELECT mean("soc") AS "Заряд" {BMS} GROUP BY time($__interval) fill(null)', Q_ENERGY_TS),
+             "percent", thr=THR_SOC, overrides=[OV_ENERGY],
+             desc="SOC з JK BMS і запас енергії: залишок ємності (А·год) × напруга батареї"),
         stat("Батарея", (4, y, w, h), qs(Q_BATT), U_W, color=C_BATT,
              desc="Плюс — заряд, мінус — розряд (JK BMS)"),
         stat("Навантаження", (8, y, w, h), qs(Q_LOAD), U_W, color=C_LOAD, desc="Вихід інвертора"),
@@ -376,20 +383,22 @@ def mobile():
     а «зараз» — одна плитка з кількома значеннями (вона розкладається сіткою)."""
     P = []
     y = 0
-    now = base("stat", "Зараз", (0, y, 24, 4),
+    now = base("stat", "Зараз", (0, y, 24, 7),
                [q(Q_SOC, "A"),
+                q(Q_ENERGY, "D"),
                 q(f'SELECT last("power") AS "Батарея" {BMS}', "B"),
                 q(f'SELECT last("output_w") AS "Навантаження" {LOGS}', "C"),
                 ])
     now["fieldConfig"] = {"defaults": {"unit": U_W, "decimals": 0, "color": {"mode": "thresholds"},
                                        "thresholds": steps((TEXT, None)), "mappings": []},
                           "overrides": [ov_ref("A", prop("unit", "percent"), prop("thresholds", THR_SOC)),
-]}
+                                        OV_ENERGY]}
     now["options"] = {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": False},
-                      "colorMode": "value", "graphMode": "none", "justifyMode": "center",
-                      "textMode": "value_and_name", "orientation": "auto", "wideLayout": True,
-                      "showPercentChange": False, "text": {"titleSize": 13, "valueSize": 26}}
-    P.append(now); y += 4
+                      # список «назва ліворуч — значення праворуч»: на вузькому екрані не обрізається
+                      "colorMode": "value", "graphMode": "none", "justifyMode": "auto",
+                      "textMode": "value_and_name", "orientation": "horizontal", "wideLayout": True,
+                      "showPercentChange": False, "text": {"titleSize": 14, "valueSize": 22}}
+    P.append(now); y += 7
     fc = forecast_stat((0, y, 24, 3), value_size=22)
     fc["title"] = ""
     P.append(fc); y += 3
@@ -466,7 +475,7 @@ for p in all_panels(desk):
 
 for p in all_panels(mob):
     if p["title"] == "Зараз":
-        refmap = {"A": "Заряд батареї", "B": "Навантаження і батарея", "C": "Навантаження і батарея",
+        refmap = {"A": "Заряд батареї", "D": "Заряд батареї", "B": "Навантаження і батарея", "C": "Навантаження і батарея",
                   }
         for ref, t in refmap.items():
             o = next((o for o in p["fieldConfig"]["overrides"] if o["matcher"]["options"] == ref), None)
