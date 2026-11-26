@@ -501,6 +501,3592 @@
             {
               "type": "range",
               "options": {
+                "from": 0.0,
+                "to": 0.041666665666666665,
+                "result": {
+                  "text": "< 5 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.041666666666666664,
+                "to": 0.124999999,
+                "result": {
+                  "text": "≈ 5 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.125,
+                "to": 0.20833333233333334,
+                "result": {
+                  "text": "≈ 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.20833333333333334,
+                "to": 0.29166666566666666,
+                "result": {
+                  "text": "≈ 15 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.2916666666666667,
+                "to": 0.374999999,
+                "result": {
+                  "text": "≈ 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.375,
+                "to": 0.4583333323333333,
+                "result": {
+                  "text": "≈ 25 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.4583333333333333,
+                "to": 0.5416666656666667,
+                "result": {
+                  "text": "≈ 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.5416666666666666,
+                "to": 0.624999999,
+                "result": {
+                  "text": "≈ 35 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.625,
+                "to": 0.7083333323333334,
+                "result": {
+                  "text": "≈ 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.7083333333333334,
+                "to": 0.7916666656666667,
+                "result": {
+                  "text": "≈ 45 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.7916666666666666,
+                "to": 0.874999999,
+                "result": {
+                  "text": "≈ 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.875,
+                "to": 0.9583333323333334,
+                "result": {
+                  "text": "≈ 55 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 0.9166666666666666,
+                "to": 1.0833333323333332,
+                "result": {
+                  "text": "1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1.0833333333333333,
+                "to": 1.249999999,
+                "result": {
+                  "text": "1 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1.25,
+                "to": 1.4166666656666667,
+                "result": {
+                  "text": "1 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1.4166666666666667,
+                "to": 1.5833333323333332,
+                "result": {
+                  "text": "1 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1.5833333333333333,
+                "to": 1.749999999,
+                "result": {
+                  "text": "1 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1.75,
+                "to": 1.9166666656666667,
+                "result": {
+                  "text": "1 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 1.9166666666666667,
+                "to": 2.0833333323333334,
+                "result": {
+                  "text": "2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 2.0833333333333335,
+                "to": 2.249999999,
+                "result": {
+                  "text": "2 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 2.25,
+                "to": 2.4166666656666664,
+                "result": {
+                  "text": "2 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 2.4166666666666665,
+                "to": 2.5833333323333334,
+                "result": {
+                  "text": "2 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 2.5833333333333335,
+                "to": 2.749999999,
+                "result": {
+                  "text": "2 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 2.75,
+                "to": 2.9166666656666664,
+                "result": {
+                  "text": "2 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 2.9166666666666665,
+                "to": 3.0833333323333334,
+                "result": {
+                  "text": "3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 3.0833333333333335,
+                "to": 3.249999999,
+                "result": {
+                  "text": "3 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 3.25,
+                "to": 3.4166666656666664,
+                "result": {
+                  "text": "3 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 3.4166666666666665,
+                "to": 3.5833333323333334,
+                "result": {
+                  "text": "3 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 3.5833333333333335,
+                "to": 3.749999999,
+                "result": {
+                  "text": "3 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 3.75,
+                "to": 3.9166666656666664,
+                "result": {
+                  "text": "3 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 3.9166666666666665,
+                "to": 4.083333332333333,
+                "result": {
+                  "text": "4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 4.083333333333333,
+                "to": 4.249999999,
+                "result": {
+                  "text": "4 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 4.25,
+                "to": 4.416666665666667,
+                "result": {
+                  "text": "4 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 4.416666666666667,
+                "to": 4.583333332333333,
+                "result": {
+                  "text": "4 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 4.583333333333333,
+                "to": 4.749999999,
+                "result": {
+                  "text": "4 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 4.75,
+                "to": 4.916666665666667,
+                "result": {
+                  "text": "4 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 4.916666666666667,
+                "to": 5.083333332333333,
+                "result": {
+                  "text": "5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 5.083333333333333,
+                "to": 5.249999999,
+                "result": {
+                  "text": "5 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 5.25,
+                "to": 5.416666665666667,
+                "result": {
+                  "text": "5 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 5.416666666666667,
+                "to": 5.583333332333333,
+                "result": {
+                  "text": "5 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 5.583333333333333,
+                "to": 5.749999999,
+                "result": {
+                  "text": "5 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 5.75,
+                "to": 5.916666665666667,
+                "result": {
+                  "text": "5 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 5.916666666666667,
+                "to": 6.083333332333333,
+                "result": {
+                  "text": "6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 6.083333333333333,
+                "to": 6.249999999,
+                "result": {
+                  "text": "6 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 6.25,
+                "to": 6.416666665666667,
+                "result": {
+                  "text": "6 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 6.416666666666667,
+                "to": 6.583333332333333,
+                "result": {
+                  "text": "6 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 6.583333333333333,
+                "to": 6.749999999,
+                "result": {
+                  "text": "6 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 6.75,
+                "to": 6.916666665666667,
+                "result": {
+                  "text": "6 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 6.916666666666667,
+                "to": 7.083333332333333,
+                "result": {
+                  "text": "7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 7.083333333333333,
+                "to": 7.249999999,
+                "result": {
+                  "text": "7 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 7.25,
+                "to": 7.416666665666667,
+                "result": {
+                  "text": "7 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 7.416666666666667,
+                "to": 7.583333332333333,
+                "result": {
+                  "text": "7 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 7.583333333333333,
+                "to": 7.749999999,
+                "result": {
+                  "text": "7 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 7.75,
+                "to": 7.916666665666667,
+                "result": {
+                  "text": "7 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 7.916666666666667,
+                "to": 8.083333332333334,
+                "result": {
+                  "text": "8 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8.083333333333334,
+                "to": 8.249999999,
+                "result": {
+                  "text": "8 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8.25,
+                "to": 8.416666665666666,
+                "result": {
+                  "text": "8 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8.416666666666666,
+                "to": 8.583333332333334,
+                "result": {
+                  "text": "8 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8.583333333333334,
+                "to": 8.749999999,
+                "result": {
+                  "text": "8 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8.75,
+                "to": 8.916666665666666,
+                "result": {
+                  "text": "8 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 8.916666666666666,
+                "to": 9.083333332333334,
+                "result": {
+                  "text": "9 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 9.083333333333334,
+                "to": 9.249999999,
+                "result": {
+                  "text": "9 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 9.25,
+                "to": 9.416666665666666,
+                "result": {
+                  "text": "9 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 9.416666666666666,
+                "to": 9.583333332333334,
+                "result": {
+                  "text": "9 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 9.583333333333334,
+                "to": 9.749999999,
+                "result": {
+                  "text": "9 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 9.75,
+                "to": 9.916666665666666,
+                "result": {
+                  "text": "9 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 9.916666666666666,
+                "to": 10.083333332333334,
+                "result": {
+                  "text": "10 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 10.083333333333334,
+                "to": 10.249999999,
+                "result": {
+                  "text": "10 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 10.25,
+                "to": 10.416666665666666,
+                "result": {
+                  "text": "10 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 10.416666666666666,
+                "to": 10.583333332333334,
+                "result": {
+                  "text": "10 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 10.583333333333334,
+                "to": 10.749999999,
+                "result": {
+                  "text": "10 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 10.75,
+                "to": 10.916666665666666,
+                "result": {
+                  "text": "10 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 10.916666666666666,
+                "to": 11.083333332333334,
+                "result": {
+                  "text": "11 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 11.083333333333334,
+                "to": 11.249999999,
+                "result": {
+                  "text": "11 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 11.25,
+                "to": 11.416666665666666,
+                "result": {
+                  "text": "11 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 11.416666666666666,
+                "to": 11.583333332333334,
+                "result": {
+                  "text": "11 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 11.583333333333334,
+                "to": 11.749999999,
+                "result": {
+                  "text": "11 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 11.75,
+                "to": 11.916666665666666,
+                "result": {
+                  "text": "11 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 11.916666666666666,
+                "to": 12.083333332333334,
+                "result": {
+                  "text": "12 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 12.083333333333334,
+                "to": 12.249999999,
+                "result": {
+                  "text": "12 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 12.25,
+                "to": 12.416666665666666,
+                "result": {
+                  "text": "12 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 12.416666666666666,
+                "to": 12.583333332333334,
+                "result": {
+                  "text": "12 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 12.583333333333334,
+                "to": 12.749999999,
+                "result": {
+                  "text": "12 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 12.75,
+                "to": 12.916666665666666,
+                "result": {
+                  "text": "12 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 12.916666666666666,
+                "to": 13.083333332333334,
+                "result": {
+                  "text": "13 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 13.083333333333334,
+                "to": 13.249999999,
+                "result": {
+                  "text": "13 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 13.25,
+                "to": 13.416666665666666,
+                "result": {
+                  "text": "13 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 13.416666666666666,
+                "to": 13.583333332333334,
+                "result": {
+                  "text": "13 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 13.583333333333334,
+                "to": 13.749999999,
+                "result": {
+                  "text": "13 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 13.75,
+                "to": 13.916666665666666,
+                "result": {
+                  "text": "13 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 13.916666666666666,
+                "to": 14.083333332333334,
+                "result": {
+                  "text": "14 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 14.083333333333334,
+                "to": 14.249999999,
+                "result": {
+                  "text": "14 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 14.25,
+                "to": 14.416666665666666,
+                "result": {
+                  "text": "14 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 14.416666666666666,
+                "to": 14.583333332333334,
+                "result": {
+                  "text": "14 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 14.583333333333334,
+                "to": 14.749999999,
+                "result": {
+                  "text": "14 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 14.75,
+                "to": 14.916666665666666,
+                "result": {
+                  "text": "14 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 14.916666666666666,
+                "to": 15.083333332333334,
+                "result": {
+                  "text": "15 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 15.083333333333334,
+                "to": 15.249999999,
+                "result": {
+                  "text": "15 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 15.25,
+                "to": 15.416666665666666,
+                "result": {
+                  "text": "15 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 15.416666666666666,
+                "to": 15.583333332333334,
+                "result": {
+                  "text": "15 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 15.583333333333334,
+                "to": 15.749999999,
+                "result": {
+                  "text": "15 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 15.75,
+                "to": 15.916666665666666,
+                "result": {
+                  "text": "15 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 15.916666666666666,
+                "to": 16.083333332333332,
+                "result": {
+                  "text": "16 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 16.083333333333332,
+                "to": 16.249999999,
+                "result": {
+                  "text": "16 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 16.25,
+                "to": 16.416666665666668,
+                "result": {
+                  "text": "16 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 16.416666666666668,
+                "to": 16.583333332333332,
+                "result": {
+                  "text": "16 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 16.583333333333332,
+                "to": 16.749999999,
+                "result": {
+                  "text": "16 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 16.75,
+                "to": 16.916666665666668,
+                "result": {
+                  "text": "16 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 16.916666666666668,
+                "to": 17.083333332333332,
+                "result": {
+                  "text": "17 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 17.083333333333332,
+                "to": 17.249999999,
+                "result": {
+                  "text": "17 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 17.25,
+                "to": 17.416666665666668,
+                "result": {
+                  "text": "17 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 17.416666666666668,
+                "to": 17.583333332333332,
+                "result": {
+                  "text": "17 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 17.583333333333332,
+                "to": 17.749999999,
+                "result": {
+                  "text": "17 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 17.75,
+                "to": 17.916666665666668,
+                "result": {
+                  "text": "17 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 17.916666666666668,
+                "to": 18.083333332333332,
+                "result": {
+                  "text": "18 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 18.083333333333332,
+                "to": 18.249999999,
+                "result": {
+                  "text": "18 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 18.25,
+                "to": 18.416666665666668,
+                "result": {
+                  "text": "18 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 18.416666666666668,
+                "to": 18.583333332333332,
+                "result": {
+                  "text": "18 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 18.583333333333332,
+                "to": 18.749999999,
+                "result": {
+                  "text": "18 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 18.75,
+                "to": 18.916666665666668,
+                "result": {
+                  "text": "18 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 18.916666666666668,
+                "to": 19.083333332333332,
+                "result": {
+                  "text": "19 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 19.083333333333332,
+                "to": 19.249999999,
+                "result": {
+                  "text": "19 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 19.25,
+                "to": 19.416666665666668,
+                "result": {
+                  "text": "19 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 19.416666666666668,
+                "to": 19.583333332333332,
+                "result": {
+                  "text": "19 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 19.583333333333332,
+                "to": 19.749999999,
+                "result": {
+                  "text": "19 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 19.75,
+                "to": 19.916666665666668,
+                "result": {
+                  "text": "19 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 19.916666666666668,
+                "to": 20.083333332333332,
+                "result": {
+                  "text": "20 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 20.083333333333332,
+                "to": 20.249999999,
+                "result": {
+                  "text": "20 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 20.25,
+                "to": 20.416666665666668,
+                "result": {
+                  "text": "20 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 20.416666666666668,
+                "to": 20.583333332333332,
+                "result": {
+                  "text": "20 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 20.583333333333332,
+                "to": 20.749999999,
+                "result": {
+                  "text": "20 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 20.75,
+                "to": 20.916666665666668,
+                "result": {
+                  "text": "20 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 20.916666666666668,
+                "to": 21.083333332333332,
+                "result": {
+                  "text": "21 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 21.083333333333332,
+                "to": 21.249999999,
+                "result": {
+                  "text": "21 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 21.25,
+                "to": 21.416666665666668,
+                "result": {
+                  "text": "21 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 21.416666666666668,
+                "to": 21.583333332333332,
+                "result": {
+                  "text": "21 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 21.583333333333332,
+                "to": 21.749999999,
+                "result": {
+                  "text": "21 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 21.75,
+                "to": 21.916666665666668,
+                "result": {
+                  "text": "21 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 21.916666666666668,
+                "to": 22.083333332333332,
+                "result": {
+                  "text": "22 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 22.083333333333332,
+                "to": 22.249999999,
+                "result": {
+                  "text": "22 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 22.25,
+                "to": 22.416666665666668,
+                "result": {
+                  "text": "22 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 22.416666666666668,
+                "to": 22.583333332333332,
+                "result": {
+                  "text": "22 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 22.583333333333332,
+                "to": 22.749999999,
+                "result": {
+                  "text": "22 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 22.75,
+                "to": 22.916666665666668,
+                "result": {
+                  "text": "22 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 22.916666666666668,
+                "to": 23.083333332333332,
+                "result": {
+                  "text": "23 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 23.083333333333332,
+                "to": 23.249999999,
+                "result": {
+                  "text": "23 год 10 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 23.25,
+                "to": 23.416666665666668,
+                "result": {
+                  "text": "23 год 20 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 23.416666666666668,
+                "to": 23.583333332333332,
+                "result": {
+                  "text": "23 год 30 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 23.583333333333332,
+                "to": 23.749999999,
+                "result": {
+                  "text": "23 год 40 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 23.75,
+                "to": 23.916666665666668,
+                "result": {
+                  "text": "23 год 50 хв",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 23.5,
+                "to": 24.499999999,
+                "result": {
+                  "text": "1 доба",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 24.5,
+                "to": 25.499999999,
+                "result": {
+                  "text": "1 доба 1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 25.5,
+                "to": 26.499999999,
+                "result": {
+                  "text": "1 доба 2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 26.5,
+                "to": 27.499999999,
+                "result": {
+                  "text": "1 доба 3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 27.5,
+                "to": 28.499999999,
+                "result": {
+                  "text": "1 доба 4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 28.5,
+                "to": 29.499999999,
+                "result": {
+                  "text": "1 доба 5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 29.5,
+                "to": 30.499999999,
+                "result": {
+                  "text": "1 доба 6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 30.5,
+                "to": 31.499999999,
+                "result": {
+                  "text": "1 доба 7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 31.5,
+                "to": 32.499999999,
+                "result": {
+                  "text": "1 доба 8 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 32.5,
+                "to": 33.499999999,
+                "result": {
+                  "text": "1 доба 9 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 33.5,
+                "to": 34.499999999,
+                "result": {
+                  "text": "1 доба 10 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 34.5,
+                "to": 35.499999999,
+                "result": {
+                  "text": "1 доба 11 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 35.5,
+                "to": 36.499999999,
+                "result": {
+                  "text": "1 доба 12 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 36.5,
+                "to": 37.499999999,
+                "result": {
+                  "text": "1 доба 13 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 37.5,
+                "to": 38.499999999,
+                "result": {
+                  "text": "1 доба 14 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 38.5,
+                "to": 39.499999999,
+                "result": {
+                  "text": "1 доба 15 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 39.5,
+                "to": 40.499999999,
+                "result": {
+                  "text": "1 доба 16 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 40.5,
+                "to": 41.499999999,
+                "result": {
+                  "text": "1 доба 17 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 41.5,
+                "to": 42.499999999,
+                "result": {
+                  "text": "1 доба 18 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 42.5,
+                "to": 43.499999999,
+                "result": {
+                  "text": "1 доба 19 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 43.5,
+                "to": 44.499999999,
+                "result": {
+                  "text": "1 доба 20 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 44.5,
+                "to": 45.499999999,
+                "result": {
+                  "text": "1 доба 21 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 45.5,
+                "to": 46.499999999,
+                "result": {
+                  "text": "1 доба 22 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 46.5,
+                "to": 47.499999999,
+                "result": {
+                  "text": "1 доба 23 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 47.5,
+                "to": 48.499999999,
+                "result": {
+                  "text": "2 доби",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 48.5,
+                "to": 49.499999999,
+                "result": {
+                  "text": "2 доби 1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 49.5,
+                "to": 50.499999999,
+                "result": {
+                  "text": "2 доби 2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 50.5,
+                "to": 51.499999999,
+                "result": {
+                  "text": "2 доби 3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 51.5,
+                "to": 52.499999999,
+                "result": {
+                  "text": "2 доби 4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 52.5,
+                "to": 53.499999999,
+                "result": {
+                  "text": "2 доби 5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 53.5,
+                "to": 54.499999999,
+                "result": {
+                  "text": "2 доби 6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 54.5,
+                "to": 55.499999999,
+                "result": {
+                  "text": "2 доби 7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 55.5,
+                "to": 56.499999999,
+                "result": {
+                  "text": "2 доби 8 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 56.5,
+                "to": 57.499999999,
+                "result": {
+                  "text": "2 доби 9 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 57.5,
+                "to": 58.499999999,
+                "result": {
+                  "text": "2 доби 10 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 58.5,
+                "to": 59.499999999,
+                "result": {
+                  "text": "2 доби 11 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 59.5,
+                "to": 60.499999999,
+                "result": {
+                  "text": "2 доби 12 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 60.5,
+                "to": 61.499999999,
+                "result": {
+                  "text": "2 доби 13 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 61.5,
+                "to": 62.499999999,
+                "result": {
+                  "text": "2 доби 14 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 62.5,
+                "to": 63.499999999,
+                "result": {
+                  "text": "2 доби 15 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 63.5,
+                "to": 64.499999999,
+                "result": {
+                  "text": "2 доби 16 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 64.5,
+                "to": 65.499999999,
+                "result": {
+                  "text": "2 доби 17 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 65.5,
+                "to": 66.499999999,
+                "result": {
+                  "text": "2 доби 18 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 66.5,
+                "to": 67.499999999,
+                "result": {
+                  "text": "2 доби 19 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 67.5,
+                "to": 68.499999999,
+                "result": {
+                  "text": "2 доби 20 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 68.5,
+                "to": 69.499999999,
+                "result": {
+                  "text": "2 доби 21 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 69.5,
+                "to": 70.499999999,
+                "result": {
+                  "text": "2 доби 22 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 70.5,
+                "to": 71.499999999,
+                "result": {
+                  "text": "2 доби 23 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 71.5,
+                "to": 72.499999999,
+                "result": {
+                  "text": "3 доби",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 72.5,
+                "to": 73.499999999,
+                "result": {
+                  "text": "3 доби 1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 73.5,
+                "to": 74.499999999,
+                "result": {
+                  "text": "3 доби 2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 74.5,
+                "to": 75.499999999,
+                "result": {
+                  "text": "3 доби 3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 75.5,
+                "to": 76.499999999,
+                "result": {
+                  "text": "3 доби 4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 76.5,
+                "to": 77.499999999,
+                "result": {
+                  "text": "3 доби 5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 77.5,
+                "to": 78.499999999,
+                "result": {
+                  "text": "3 доби 6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 78.5,
+                "to": 79.499999999,
+                "result": {
+                  "text": "3 доби 7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 79.5,
+                "to": 80.499999999,
+                "result": {
+                  "text": "3 доби 8 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 80.5,
+                "to": 81.499999999,
+                "result": {
+                  "text": "3 доби 9 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 81.5,
+                "to": 82.499999999,
+                "result": {
+                  "text": "3 доби 10 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 82.5,
+                "to": 83.499999999,
+                "result": {
+                  "text": "3 доби 11 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 83.5,
+                "to": 84.499999999,
+                "result": {
+                  "text": "3 доби 12 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 84.5,
+                "to": 85.499999999,
+                "result": {
+                  "text": "3 доби 13 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 85.5,
+                "to": 86.499999999,
+                "result": {
+                  "text": "3 доби 14 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 86.5,
+                "to": 87.499999999,
+                "result": {
+                  "text": "3 доби 15 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 87.5,
+                "to": 88.499999999,
+                "result": {
+                  "text": "3 доби 16 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 88.5,
+                "to": 89.499999999,
+                "result": {
+                  "text": "3 доби 17 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 89.5,
+                "to": 90.499999999,
+                "result": {
+                  "text": "3 доби 18 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 90.5,
+                "to": 91.499999999,
+                "result": {
+                  "text": "3 доби 19 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 91.5,
+                "to": 92.499999999,
+                "result": {
+                  "text": "3 доби 20 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 92.5,
+                "to": 93.499999999,
+                "result": {
+                  "text": "3 доби 21 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 93.5,
+                "to": 94.499999999,
+                "result": {
+                  "text": "3 доби 22 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 94.5,
+                "to": 95.499999999,
+                "result": {
+                  "text": "3 доби 23 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 95.5,
+                "to": 96.499999999,
+                "result": {
+                  "text": "4 доби",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 96.5,
+                "to": 97.499999999,
+                "result": {
+                  "text": "4 доби 1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 97.5,
+                "to": 98.499999999,
+                "result": {
+                  "text": "4 доби 2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 98.5,
+                "to": 99.499999999,
+                "result": {
+                  "text": "4 доби 3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 99.5,
+                "to": 100.499999999,
+                "result": {
+                  "text": "4 доби 4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 100.5,
+                "to": 101.499999999,
+                "result": {
+                  "text": "4 доби 5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 101.5,
+                "to": 102.499999999,
+                "result": {
+                  "text": "4 доби 6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 102.5,
+                "to": 103.499999999,
+                "result": {
+                  "text": "4 доби 7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 103.5,
+                "to": 104.499999999,
+                "result": {
+                  "text": "4 доби 8 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 104.5,
+                "to": 105.499999999,
+                "result": {
+                  "text": "4 доби 9 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 105.5,
+                "to": 106.499999999,
+                "result": {
+                  "text": "4 доби 10 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 106.5,
+                "to": 107.499999999,
+                "result": {
+                  "text": "4 доби 11 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 107.5,
+                "to": 108.499999999,
+                "result": {
+                  "text": "4 доби 12 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 108.5,
+                "to": 109.499999999,
+                "result": {
+                  "text": "4 доби 13 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 109.5,
+                "to": 110.499999999,
+                "result": {
+                  "text": "4 доби 14 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 110.5,
+                "to": 111.499999999,
+                "result": {
+                  "text": "4 доби 15 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 111.5,
+                "to": 112.499999999,
+                "result": {
+                  "text": "4 доби 16 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 112.5,
+                "to": 113.499999999,
+                "result": {
+                  "text": "4 доби 17 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 113.5,
+                "to": 114.499999999,
+                "result": {
+                  "text": "4 доби 18 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 114.5,
+                "to": 115.499999999,
+                "result": {
+                  "text": "4 доби 19 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 115.5,
+                "to": 116.499999999,
+                "result": {
+                  "text": "4 доби 20 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 116.5,
+                "to": 117.499999999,
+                "result": {
+                  "text": "4 доби 21 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 117.5,
+                "to": 118.499999999,
+                "result": {
+                  "text": "4 доби 22 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 118.5,
+                "to": 119.499999999,
+                "result": {
+                  "text": "4 доби 23 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 119.5,
+                "to": 120.499999999,
+                "result": {
+                  "text": "5 діб",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 120.5,
+                "to": 121.499999999,
+                "result": {
+                  "text": "5 діб 1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 121.5,
+                "to": 122.499999999,
+                "result": {
+                  "text": "5 діб 2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 122.5,
+                "to": 123.499999999,
+                "result": {
+                  "text": "5 діб 3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 123.5,
+                "to": 124.499999999,
+                "result": {
+                  "text": "5 діб 4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 124.5,
+                "to": 125.499999999,
+                "result": {
+                  "text": "5 діб 5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 125.5,
+                "to": 126.499999999,
+                "result": {
+                  "text": "5 діб 6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 126.5,
+                "to": 127.499999999,
+                "result": {
+                  "text": "5 діб 7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 127.5,
+                "to": 128.499999999,
+                "result": {
+                  "text": "5 діб 8 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 128.5,
+                "to": 129.499999999,
+                "result": {
+                  "text": "5 діб 9 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 129.5,
+                "to": 130.499999999,
+                "result": {
+                  "text": "5 діб 10 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 130.5,
+                "to": 131.499999999,
+                "result": {
+                  "text": "5 діб 11 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 131.5,
+                "to": 132.499999999,
+                "result": {
+                  "text": "5 діб 12 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 132.5,
+                "to": 133.499999999,
+                "result": {
+                  "text": "5 діб 13 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 133.5,
+                "to": 134.499999999,
+                "result": {
+                  "text": "5 діб 14 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 134.5,
+                "to": 135.499999999,
+                "result": {
+                  "text": "5 діб 15 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 135.5,
+                "to": 136.499999999,
+                "result": {
+                  "text": "5 діб 16 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 136.5,
+                "to": 137.499999999,
+                "result": {
+                  "text": "5 діб 17 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 137.5,
+                "to": 138.499999999,
+                "result": {
+                  "text": "5 діб 18 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 138.5,
+                "to": 139.499999999,
+                "result": {
+                  "text": "5 діб 19 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 139.5,
+                "to": 140.499999999,
+                "result": {
+                  "text": "5 діб 20 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 140.5,
+                "to": 141.499999999,
+                "result": {
+                  "text": "5 діб 21 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 141.5,
+                "to": 142.499999999,
+                "result": {
+                  "text": "5 діб 22 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 142.5,
+                "to": 143.499999999,
+                "result": {
+                  "text": "5 діб 23 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 143.5,
+                "to": 144.499999999,
+                "result": {
+                  "text": "6 діб",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 144.5,
+                "to": 145.499999999,
+                "result": {
+                  "text": "6 діб 1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 145.5,
+                "to": 146.499999999,
+                "result": {
+                  "text": "6 діб 2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 146.5,
+                "to": 147.499999999,
+                "result": {
+                  "text": "6 діб 3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 147.5,
+                "to": 148.499999999,
+                "result": {
+                  "text": "6 діб 4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 148.5,
+                "to": 149.499999999,
+                "result": {
+                  "text": "6 діб 5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 149.5,
+                "to": 150.499999999,
+                "result": {
+                  "text": "6 діб 6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 150.5,
+                "to": 151.499999999,
+                "result": {
+                  "text": "6 діб 7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 151.5,
+                "to": 152.499999999,
+                "result": {
+                  "text": "6 діб 8 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 152.5,
+                "to": 153.499999999,
+                "result": {
+                  "text": "6 діб 9 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 153.5,
+                "to": 154.499999999,
+                "result": {
+                  "text": "6 діб 10 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 154.5,
+                "to": 155.499999999,
+                "result": {
+                  "text": "6 діб 11 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 155.5,
+                "to": 156.499999999,
+                "result": {
+                  "text": "6 діб 12 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 156.5,
+                "to": 157.499999999,
+                "result": {
+                  "text": "6 діб 13 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 157.5,
+                "to": 158.499999999,
+                "result": {
+                  "text": "6 діб 14 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 158.5,
+                "to": 159.499999999,
+                "result": {
+                  "text": "6 діб 15 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 159.5,
+                "to": 160.499999999,
+                "result": {
+                  "text": "6 діб 16 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 160.5,
+                "to": 161.499999999,
+                "result": {
+                  "text": "6 діб 17 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 161.5,
+                "to": 162.499999999,
+                "result": {
+                  "text": "6 діб 18 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 162.5,
+                "to": 163.499999999,
+                "result": {
+                  "text": "6 діб 19 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 163.5,
+                "to": 164.499999999,
+                "result": {
+                  "text": "6 діб 20 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 164.5,
+                "to": 165.499999999,
+                "result": {
+                  "text": "6 діб 21 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 165.5,
+                "to": 166.499999999,
+                "result": {
+                  "text": "6 діб 22 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 166.5,
+                "to": 167.499999999,
+                "result": {
+                  "text": "6 діб 23 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 167.5,
+                "to": 168.499999999,
+                "result": {
+                  "text": "7 діб",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 168.5,
+                "to": 169.499999999,
+                "result": {
+                  "text": "7 діб 1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 169.5,
+                "to": 170.499999999,
+                "result": {
+                  "text": "7 діб 2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 170.5,
+                "to": 171.499999999,
+                "result": {
+                  "text": "7 діб 3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 171.5,
+                "to": 172.499999999,
+                "result": {
+                  "text": "7 діб 4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 172.5,
+                "to": 173.499999999,
+                "result": {
+                  "text": "7 діб 5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 173.5,
+                "to": 174.499999999,
+                "result": {
+                  "text": "7 діб 6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 174.5,
+                "to": 175.499999999,
+                "result": {
+                  "text": "7 діб 7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 175.5,
+                "to": 176.499999999,
+                "result": {
+                  "text": "7 діб 8 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 176.5,
+                "to": 177.499999999,
+                "result": {
+                  "text": "7 діб 9 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 177.5,
+                "to": 178.499999999,
+                "result": {
+                  "text": "7 діб 10 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 178.5,
+                "to": 179.499999999,
+                "result": {
+                  "text": "7 діб 11 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 179.5,
+                "to": 180.499999999,
+                "result": {
+                  "text": "7 діб 12 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 180.5,
+                "to": 181.499999999,
+                "result": {
+                  "text": "7 діб 13 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 181.5,
+                "to": 182.499999999,
+                "result": {
+                  "text": "7 діб 14 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 182.5,
+                "to": 183.499999999,
+                "result": {
+                  "text": "7 діб 15 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 183.5,
+                "to": 184.499999999,
+                "result": {
+                  "text": "7 діб 16 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 184.5,
+                "to": 185.499999999,
+                "result": {
+                  "text": "7 діб 17 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 185.5,
+                "to": 186.499999999,
+                "result": {
+                  "text": "7 діб 18 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 186.5,
+                "to": 187.499999999,
+                "result": {
+                  "text": "7 діб 19 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 187.5,
+                "to": 188.499999999,
+                "result": {
+                  "text": "7 діб 20 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 188.5,
+                "to": 189.499999999,
+                "result": {
+                  "text": "7 діб 21 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 189.5,
+                "to": 190.499999999,
+                "result": {
+                  "text": "7 діб 22 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 190.5,
+                "to": 191.499999999,
+                "result": {
+                  "text": "7 діб 23 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 191.5,
+                "to": 192.499999999,
+                "result": {
+                  "text": "8 діб",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 192.5,
+                "to": 193.499999999,
+                "result": {
+                  "text": "8 діб 1 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 193.5,
+                "to": 194.499999999,
+                "result": {
+                  "text": "8 діб 2 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 194.5,
+                "to": 195.499999999,
+                "result": {
+                  "text": "8 діб 3 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 195.5,
+                "to": 196.499999999,
+                "result": {
+                  "text": "8 діб 4 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 196.5,
+                "to": 197.499999999,
+                "result": {
+                  "text": "8 діб 5 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 197.5,
+                "to": 198.499999999,
+                "result": {
+                  "text": "8 діб 6 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
+                "from": 198.5,
+                "to": 199.499999999,
+                "result": {
+                  "text": "8 діб 7 год",
+                  "color": "text"
+                }
+              }
+            },
+            {
+              "type": "range",
+              "options": {
                 "from": 200,
                 "to": 1000000000000.0,
                 "result": {

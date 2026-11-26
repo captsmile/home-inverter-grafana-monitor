@@ -207,7 +207,31 @@ OV_ENERGY = ov_name("Енергія", prop("unit", U_KWH), prop("decimals", 1), 
 THR_SOC = steps((S_CRIT, None), (S_WARN, 20), (TEXT, 35))
 THR_HOURS = steps((S_CRIT, None), (S_WARN, 3), (TEXT, 6))
 THR_DELTA = steps((TEXT, None), (S_WARN, 20), (S_CRIT, 50))
-MAP_HOURS = [{"type": "range", "options": {"from": 200, "to": 1e12, "result": {"text": "—", "color": TEXT}}}]
+def _hours_mappings():
+    """Прогноз у годинах → текст «≈ 25 хв» / «1 год 30 хв» / «2 доби 3 год».
+    Grafana не вміє форматувати тривалість українською, тому — діапазонні мапінги:
+    до години крок 5 хв, до доби — 10 хв, далі — 1 год; понад 200 год — «—»."""
+    def txt(m):
+        if m < 60:
+            return f"≈ {max(m, 1)} хв" if m >= 5 else "< 5 хв"
+        h, mm = divmod(m, 60)
+        if h >= 24:
+            d, h = divmod(h, 24)
+            days = f"{d} " + ("доба" if d == 1 else "доби" if d < 5 else "діб")
+            return f"{days} {h} год" if h else days
+        return f"{h} год {mm} хв" if mm else f"{h} год"
+    maps, m = [], 0
+    while m < 200 * 60:
+        step = 5 if m < 60 else 10 if m < 24 * 60 else 60
+        lo, hi = (m - step / 2, m + step / 2) if m else (0, step / 2)
+        maps.append({"type": "range", "options": {"from": lo / 60, "to": hi / 60 - 1e-9,
+                                                  "result": {"text": txt(m), "color": TEXT}}})
+        m += step
+    maps.append({"type": "range", "options": {"from": 200, "to": 1e12, "result": {"text": "—", "color": TEXT}}})
+    return maps
+
+
+MAP_HOURS = _hours_mappings()
 
 MAP_GRID = [{"type": "range", "options": {"from": -1, "to": 99.9, "result": {"text": "Немає", "color": S_CRIT}}},
             {"type": "range", "options": {"from": 100, "to": 500, "result": {"text": "Є", "color": TEXT}}}]
@@ -383,8 +407,9 @@ def mobile():
     а «зараз» — одна плитка з кількома значеннями (вона розкладається сіткою)."""
     P = []
     y = 0
-    now = base("stat", "Зараз", (0, y, 24, 7),
-               [q(Q_SOC, "A"),
+    now = base("stat", "Зараз", (0, y, 24, 8),
+               [q(f'SELECT last("ac") AS "Мережа" {LOGS}', "E"),
+                q(Q_SOC, "A"),
                 q(Q_ENERGY, "D"),
                 q(f'SELECT last("power") AS "Батарея" {BMS}', "B"),
                 q(f'SELECT last("output_w") AS "Навантаження" {LOGS}', "C"),
@@ -392,13 +417,15 @@ def mobile():
     now["fieldConfig"] = {"defaults": {"unit": U_W, "decimals": 0, "color": {"mode": "thresholds"},
                                        "thresholds": steps((TEXT, None)), "mappings": []},
                           "overrides": [ov_ref("A", prop("unit", "percent"), prop("thresholds", THR_SOC)),
-                                        OV_ENERGY]}
+                                        OV_ENERGY,
+                                        ov_ref("E", prop("unit", U_V), prop("mappings", MAP_GRID),
+                                               prop("thresholds", steps((S_CRIT, None), (TEXT, 100))))]}
     now["options"] = {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": False},
                       # список «назва ліворуч — значення праворуч»: на вузькому екрані не обрізається
                       "colorMode": "value", "graphMode": "none", "justifyMode": "auto",
                       "textMode": "value_and_name", "orientation": "horizontal", "wideLayout": True,
                       "showPercentChange": False, "text": {"titleSize": 14, "valueSize": 22}}
-    P.append(now); y += 7
+    P.append(now); y += 8
     fc = forecast_stat((0, y, 24, 3), value_size=22)
     fc["title"] = ""
     P.append(fc); y += 3
@@ -475,7 +502,7 @@ for p in all_panels(desk):
 
 for p in all_panels(mob):
     if p["title"] == "Зараз":
-        refmap = {"A": "Заряд батареї", "D": "Заряд батареї", "B": "Навантаження і батарея", "C": "Навантаження і батарея",
+        refmap = {"E": "Напруга мережі", "A": "Заряд батареї", "D": "Заряд батареї", "B": "Навантаження і батарея", "C": "Навантаження і батарея",
                   }
         for ref, t in refmap.items():
             o = next((o for o in p["fieldConfig"]["overrides"] if o["matcher"]["options"] == ref), None)
