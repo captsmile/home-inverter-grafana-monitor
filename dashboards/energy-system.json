@@ -186,7 +186,7 @@
       "type": "stat",
       "id": 2,
       "title": "Батарея",
-      "description": "Плюс — заряд, мінус — розряд (JK BMS)",
+      "description": "Потужність, з якою енергія заходить у батарею (заряд) або виходить з неї (розряд), за даними JK BMS",
       "datasource": {
         "type": "influxdb",
         "uid": "PBDC07BC01591819D"
@@ -205,16 +205,55 @@
           },
           "refId": "A",
           "rawQuery": true,
-          "query": "SELECT mean(\"power\") AS \"Батарея\" FROM \"bms\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
+          "query": "SELECT last(\"power\") AS \"Заряджається\" FROM \"bms\" WHERE $timeFilter",
           "resultFormat": "time_series",
           "alias": "$col"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "PBDC07BC01591819D"
+          },
+          "refId": "B",
+          "rawQuery": true,
+          "query": "SELECT last(\"power\") * -1 AS \"Розряджається\" FROM \"bms\" WHERE $timeFilter",
+          "resultFormat": "time_series",
+          "alias": "$col"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "seriesToRows",
+          "options": {}
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "type": "exclude",
+            "match": "any",
+            "filters": [
+              {
+                "fieldName": "Value",
+                "config": {
+                  "id": "lower",
+                  "options": {
+                    "value": 10
+                  }
+                }
+              }
+            ]
+          }
         }
       ],
       "fieldConfig": {
         "defaults": {
           "unit": "suffix: Вт",
           "decimals": 0,
-          "mappings": [],
+          "noValue": "У спокої",
+          "displayName": "${__data.fields.Metric}",
+          "color": {
+            "mode": "thresholds"
+          },
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -223,10 +262,6 @@
                 "value": null
               }
             ]
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#d95926"
           },
           "links": [
             {
@@ -244,16 +279,18 @@
             "lastNotNull"
           ],
           "fields": "",
-          "values": false
+          "values": true
         },
-        "colorMode": "none",
-        "graphMode": "area",
+        "colorMode": "value",
+        "graphMode": "none",
         "justifyMode": "auto",
-        "textMode": "value",
+        "textMode": "value_and_name",
         "orientation": "auto",
         "wideLayout": true,
         "showPercentChange": false,
-        "text": {}
+        "text": {
+          "titleSize": 13
+        }
       }
     },
     {

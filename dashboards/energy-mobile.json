@@ -65,7 +65,7 @@
         "uid": "PBDC07BC01591819D"
       },
       "gridPos": {
-        "h": 8,
+        "h": 7,
         "w": 24,
         "x": 0,
         "y": 0
@@ -101,17 +101,6 @@
           "refId": "D",
           "rawQuery": true,
           "query": "SELECT last(\"capacity_remaining\") * last(\"voltage\") / 1000 AS \"Енергія\" FROM \"bms\" WHERE $timeFilter",
-          "resultFormat": "time_series",
-          "alias": "$col"
-        },
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "PBDC07BC01591819D"
-          },
-          "refId": "B",
-          "rawQuery": true,
-          "query": "SELECT last(\"power\") AS \"Батарея\" FROM \"bms\" WHERE $timeFilter",
           "resultFormat": "time_series",
           "alias": "$col"
         },
@@ -302,24 +291,6 @@
           {
             "matcher": {
               "id": "byFrameRefID",
-              "options": "B"
-            },
-            "properties": [
-              {
-                "id": "links",
-                "value": [
-                  {
-                    "title": "Графік: Навантаження і батарея",
-                    "targetBlank": false,
-                    "url": "/d/energy-system/?viewPanel=panel-8&${__url_time_range}"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byFrameRefID",
               "options": "C"
             },
             "properties": [
@@ -362,16 +333,128 @@
       "type": "stat",
       "id": 2,
       "title": "",
+      "description": "Потужність, з якою енергія заходить у батарею (заряд) або виходить з неї (розряд), за даними JK BMS",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "PBDC07BC01591819D"
+      },
+      "gridPos": {
+        "h": 2,
+        "w": 24,
+        "x": 0,
+        "y": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "PBDC07BC01591819D"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "query": "SELECT last(\"power\") AS \"Заряджається\" FROM \"bms\" WHERE $timeFilter",
+          "resultFormat": "time_series",
+          "alias": "$col"
+        },
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "PBDC07BC01591819D"
+          },
+          "refId": "B",
+          "rawQuery": true,
+          "query": "SELECT last(\"power\") * -1 AS \"Розряджається\" FROM \"bms\" WHERE $timeFilter",
+          "resultFormat": "time_series",
+          "alias": "$col"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "seriesToRows",
+          "options": {}
+        },
+        {
+          "id": "filterByValue",
+          "options": {
+            "type": "exclude",
+            "match": "any",
+            "filters": [
+              {
+                "fieldName": "Value",
+                "config": {
+                  "id": "lower",
+                  "options": {
+                    "value": 10
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: Вт",
+          "decimals": 0,
+          "noValue": "У спокої",
+          "displayName": "${__data.fields.Metric}",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "links": [
+            {
+              "title": "Графік: Навантаження і батарея",
+              "targetBlank": false,
+              "url": "/d/energy-system/?viewPanel=panel-8&${__url_time_range}"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "value_and_name",
+        "orientation": "auto",
+        "wideLayout": true,
+        "showPercentChange": false,
+        "text": {
+          "titleSize": 13,
+          "valueSize": 22
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "id": 3,
+      "title": "",
       "description": "За середнім струмом за 10 хв: при розряді — залишок / струм, при заряді — (номінал − залишок) / струм",
       "datasource": {
         "type": "influxdb",
         "uid": "PBDC07BC01591819D"
       },
       "gridPos": {
-        "h": 3,
+        "h": 2,
         "w": 24,
         "x": 0,
-        "y": 8
+        "y": 9
       },
       "targets": [
         {
@@ -4070,7 +4153,7 @@
     },
     {
       "type": "state-timeline",
-      "id": 3,
+      "id": 4,
       "title": "Мережа",
       "description": "Наявність напруги на вході інвертора. Червоне — відключення.",
       "datasource": {
@@ -4175,7 +4258,7 @@
     },
     {
       "type": "timeseries",
-      "id": 4,
+      "id": 5,
       "title": "Навантаження і батарея",
       "description": "Батарея: вище нуля — заряд, нижче — розряд",
       "datasource": {
@@ -4310,7 +4393,7 @@
     },
     {
       "type": "timeseries",
-      "id": 5,
+      "id": 6,
       "title": "Споживання за добу · 14 днів",
       "description": "Енергія, віддана навантаженню (лічильник інвертора), за джерелом",
       "datasource": {
@@ -4450,7 +4533,7 @@
     },
     {
       "type": "timeseries",
-      "id": 6,
+      "id": 7,
       "title": "Без світла · 14 днів",
       "description": "Скільки годин на добу не було мережі",
       "datasource": {

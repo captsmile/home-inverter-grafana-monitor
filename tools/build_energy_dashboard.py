@@ -253,6 +253,30 @@ def forecast_stat(pos, value_size=None):
     return p
 
 
+# Потужність батареї без знака: «Заряджається N Вт» або «Розряджається N Вт»; < 10 Вт — «У спокої».
+Q_CHG = f'SELECT last("power") AS "Заряджається" {BMS}'
+Q_DIS = f'SELECT last("power") * -1 AS "Розряджається" {BMS}'
+BATT_TX = [{"id": "seriesToRows", "options": {}},
+           {"id": "filterByValue", "options": {"type": "exclude", "match": "any", "filters": [
+               {"fieldName": "Value", "config": {"id": "lower", "options": {"value": 10}}}]}}]
+
+
+def battery_stat(pos, title="Батарея", value_size=None):
+    p = base("stat", title, pos, qs(Q_CHG, Q_DIS),
+             "Потужність, з якою енергія заходить у батарею (заряд) або виходить з неї (розряд), за даними JK BMS")
+    p["transformations"] = BATT_TX
+    p["fieldConfig"] = {"defaults": {"unit": U_W, "decimals": 0, "noValue": "У спокої",
+                                     "displayName": "${__data.fields.Metric}",
+                                     "color": {"mode": "thresholds"}, "thresholds": steps((TEXT, None))},
+                        "overrides": []}
+    p["options"] = {"reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": True},
+                    "colorMode": "value", "graphMode": "none", "justifyMode": "auto",
+                    "textMode": "value_and_name", "orientation": "auto", "wideLayout": True,
+                    "showPercentChange": False,
+                    "text": {"titleSize": 13, **({"valueSize": value_size} if value_size else {})}}
+    return p
+
+
 def kpi_row(y, h=4):
     """6 плиток «зараз» в один ряд (на телефоні кожна стає на всю ширину — тому там інший макет)."""
     w = 4
@@ -261,8 +285,7 @@ def kpi_row(y, h=4):
              qs(f'SELECT mean("soc") AS "Заряд" {BMS} GROUP BY time($__interval) fill(null)', Q_ENERGY_TS),
              "percent", thr=THR_SOC, overrides=[OV_ENERGY],
              desc="SOC з JK BMS і запас енергії: залишок ємності (А·год) × напруга батареї"),
-        stat("Батарея", (4, y, w, h), qs(Q_BATT), U_W, color=C_BATT,
-             desc="Плюс — заряд, мінус — розряд (JK BMS)"),
+        battery_stat((4, y, w, h)),
         stat("Навантаження", (8, y, w, h), qs(Q_LOAD), U_W, color=C_LOAD, desc="Вихід інвертора"),
         stat("Мережа", (12, y, w, h), qs(Q_GRID), U_V, thr=steps((S_CRIT, None), (TEXT, 100)), mappings=MAP_GRID,
              desc="Є/немає напруги на вході інвертора; спарклайн — напруга мережі"),
@@ -407,11 +430,10 @@ def mobile():
     а «зараз» — одна плитка з кількома значеннями (вона розкладається сіткою)."""
     P = []
     y = 0
-    now = base("stat", "Зараз", (0, y, 24, 8),
+    now = base("stat", "Зараз", (0, y, 24, 7),
                [q(f'SELECT last("ac") AS "Мережа" {LOGS}', "E"),
                 q(Q_SOC, "A"),
                 q(Q_ENERGY, "D"),
-                q(f'SELECT last("power") AS "Батарея" {BMS}', "B"),
                 q(f'SELECT last("output_w") AS "Навантаження" {LOGS}', "C"),
                 ])
     now["fieldConfig"] = {"defaults": {"unit": U_W, "decimals": 0, "color": {"mode": "thresholds"},
@@ -425,10 +447,12 @@ def mobile():
                       "colorMode": "value", "graphMode": "none", "justifyMode": "auto",
                       "textMode": "value_and_name", "orientation": "horizontal", "wideLayout": True,
                       "showPercentChange": False, "text": {"titleSize": 14, "valueSize": 22}}
-    P.append(now); y += 8
-    fc = forecast_stat((0, y, 24, 3), value_size=22)
+    P.append(now); y += 7
+    bt = battery_stat((0, y, 24, 2), title="", value_size=22)
+    P.append(bt); y += 2
+    fc = forecast_stat((0, y, 24, 2), value_size=22)
     fc["title"] = ""
-    P.append(fc); y += 3
+    P.append(fc); y += 2
     P.append(grid_timeline((0, y, 24, 3))); y += 3
     P.append(flow_chart((0, y, 24, 7))); y += 7
     P.append(energy_bars((0, y, 24, 6))); y += 6
@@ -502,7 +526,7 @@ for p in all_panels(desk):
 
 for p in all_panels(mob):
     if p["title"] == "Зараз":
-        refmap = {"E": "Напруга мережі", "A": "Заряд батареї", "D": "Заряд батареї", "B": "Навантаження і батарея", "C": "Навантаження і батарея",
+        refmap = {"E": "Напруга мережі", "A": "Заряд батареї", "D": "Заряд батареї", "C": "Навантаження і батарея",
                   }
         for ref, t in refmap.items():
             o = next((o for o in p["fieldConfig"]["overrides"] if o["matcher"]["options"] == ref), None)
@@ -511,7 +535,8 @@ for p in all_panels(mob):
                 p["fieldConfig"]["overrides"].append(o)
             o["properties"].append(prop("links", chart_link(t)))
     elif p["title"] == "" and p["type"] == "stat":
-        p["fieldConfig"]["defaults"]["links"] = chart_link("Заряд батареї")
+        is_batt = "Заряджається" in p["targets"][0]["query"]
+        p["fieldConfig"]["defaults"]["links"] = chart_link("Навантаження і батарея" if is_batt else "Заряд батареї")
     elif p["title"] == "Мережа":
         p["fieldConfig"]["defaults"]["links"] = chart_link("Напруга мережі")
     elif p["title"].startswith("Споживання"):
