@@ -264,7 +264,7 @@
                   {
                     "title": "Графік: Напруга мережі",
                     "targetBlank": false,
-                    "url": "/d/energy-system/?viewPanel=panel-21&${__url_time_range}"
+                    "url": "/d/energy-system/?viewPanel=panel-17&${__url_time_range}"
                   }
                 ]
               }
@@ -4154,7 +4154,7 @@
     {
       "type": "state-timeline",
       "id": 4,
-      "title": "Мережа",
+      "title": "Світло: є / немає",
       "description": "Наявність напруги на вході інвертора. Червоне — відключення.",
       "datasource": {
         "type": "influxdb",
@@ -4234,7 +4234,7 @@
             {
               "title": "Графік: Напруга мережі",
               "targetBlank": false,
-              "url": "/d/energy-system/?viewPanel=panel-21&${__url_time_range}"
+              "url": "/d/energy-system/?viewPanel=panel-17&${__url_time_range}"
             }
           ]
         },
@@ -4476,9 +4476,9 @@
           "min": 0,
           "links": [
             {
-              "title": "Графік: Споживання за добу (60 днів)",
+              "title": "Графік: Споживання за добу · 30 днів",
               "targetBlank": false,
-              "url": "/d/energy-system/?viewPanel=panel-23&${__url_time_range}"
+              "url": "/d/energy-system/?viewPanel=panel-10&${__url_time_range}"
             }
           ]
         },
@@ -4605,9 +4605,9 @@
           "min": 0,
           "links": [
             {
-              "title": "Графік: Без світла за добу (30 днів)",
+              "title": "Графік: Без світла · 30 днів",
               "targetBlank": false,
-              "url": "/d/energy-system/?viewPanel=panel-24&${__url_time_range}"
+              "url": "/d/energy-system/?viewPanel=panel-11&${__url_time_range}"
             }
           ]
         },

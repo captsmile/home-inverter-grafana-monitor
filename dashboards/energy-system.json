@@ -443,7 +443,7 @@
             {
               "title": "Графік: Напруга мережі",
               "targetBlank": false,
-              "url": "/d/energy-system/?viewPanel=panel-21&${__url_time_range}"
+              "url": "/d/energy-system/?viewPanel=panel-17&${__url_time_range}"
             }
           ]
         },
@@ -4260,7 +4260,7 @@
     {
       "type": "state-timeline",
       "id": 7,
-      "title": "Мережа",
+      "title": "Світло: є / немає",
       "description": "Наявність напруги на вході інвертора. Червоне — відключення.",
       "datasource": {
         "type": "influxdb",
@@ -4587,7 +4587,7 @@
     {
       "type": "timeseries",
       "id": 10,
-      "title": "Споживання за добу · 14 днів",
+      "title": "Споживання за добу · 30 днів",
       "description": "Енергія, віддана навантаженню (лічильник інвертора), за джерелом",
       "datasource": {
         "type": "influxdb",
@@ -4714,13 +4714,13 @@
           "hideZeros": false
         }
       },
-      "timeFrom": "14d",
+      "timeFrom": "30d",
       "hideTimeOverride": true
     },
     {
       "type": "timeseries",
       "id": 11,
-      "title": "Без світла · 14 днів",
+      "title": "Без світла · 30 днів",
       "description": "Скільки годин на добу не було мережі",
       "datasource": {
         "type": "influxdb",
@@ -4805,13 +4805,13 @@
           "hideZeros": false
         }
       },
-      "timeFrom": "14d",
+      "timeFrom": "30d",
       "hideTimeOverride": true
     },
     {
       "type": "timeseries",
       "id": 12,
-      "title": "Батарея за добу · 14 днів",
+      "title": "Батарея за добу · 30 днів",
       "description": "Скільки енергії зайшло в батарею і вийшло з неї (JK BMS)",
       "datasource": {
         "type": "influxdb",
@@ -4938,13 +4938,13 @@
           "hideZeros": false
         }
       },
-      "timeFrom": "14d",
+      "timeFrom": "30d",
       "hideTimeOverride": true
     },
     {
       "type": "row",
       "id": 20,
-      "title": "Батарея і комірки",
+      "title": "Деталі: комірки, напруги, температури",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -5284,8 +5284,8 @@
     {
       "type": "timeseries",
       "id": 16,
-      "title": "Струм батареї",
-      "description": "Плюс — заряд, мінус — розряд",
+      "title": "Напруга батареї",
+      "description": "Суцільна — BMS, пунктир — як бачить інвертор",
       "datasource": {
         "type": "influxdb",
         "uid": "PBDC07BC01591819D"
@@ -5294,98 +5294,6 @@
         "h": 7,
         "w": 12,
         "x": 0,
-        "y": 32
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "PBDC07BC01591819D"
-          },
-          "refId": "A",
-          "rawQuery": true,
-          "query": "SELECT mean(\"current\") AS \"Струм\" FROM \"bms\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
-          "resultFormat": "time_series",
-          "alias": "$col"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "suffix: А",
-          "decimals": 1,
-          "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "lineInterpolation": "smooth",
-            "fillOpacity": 12,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": 180000,
-            "insertNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "thresholdsStyle": {
-              "mode": "line"
-            },
-            "axisBorderShow": false,
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.7,
-            "pointSize": 5,
-            "axisSoftMin": null,
-            "lineStyle": {
-              "fill": "solid"
-            }
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#d95926"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              },
-              {
-                "color": "#6e6e6a",
-                "value": 0
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false,
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none",
-          "hideZeros": false
-        }
-      }
-    },
-    {
-      "type": "timeseries",
-      "id": 17,
-      "title": "Напруга батареї",
-      "description": "",
-      "datasource": {
-        "type": "influxdb",
-        "uid": "PBDC07BC01591819D"
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 12,
-        "x": 12,
         "y": 32
       },
       "targets": [
@@ -5504,6 +5412,107 @@
           "displayMode": "list",
           "placement": "bottom",
           "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none",
+          "hideZeros": false
+        }
+      },
+      "interval": "1m"
+    },
+    {
+      "type": "timeseries",
+      "id": 17,
+      "title": "Напруга мережі",
+      "description": "Пунктир — межі норми 207…253 В",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "PBDC07BC01591819D"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 32
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "influxdb",
+            "uid": "PBDC07BC01591819D"
+          },
+          "refId": "A",
+          "rawQuery": true,
+          "query": "SELECT mean(\"ac\") AS \"Напруга\" FROM \"logs\" WHERE \"ac\" > 100 AND $timeFilter GROUP BY time($__interval) fill(null)",
+          "resultFormat": "time_series",
+          "alias": "$col"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: В",
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "lineInterpolation": "smooth",
+            "fillOpacity": 8,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "thresholdsStyle": {
+              "mode": "dashed"
+            },
+            "axisBorderShow": false,
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "barWidthFactor": 0.7,
+            "pointSize": 5,
+            "axisSoftMin": null,
+            "lineStyle": {
+              "fill": "solid"
+            }
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#199e70"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "#fab219",
+                "value": 207
+              },
+              {
+                "color": "transparent",
+                "value": 208
+              },
+              {
+                "color": "#fab219",
+                "value": 253
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false,
           "calcs": []
         },
         "tooltip": {
@@ -5757,8 +5766,8 @@
     },
     {
       "type": "row",
-      "id": 25,
-      "title": "Мережа і споживання — історія",
+      "id": 27,
+      "title": "Здоров'я батареї і зв'язку",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -5769,436 +5778,8 @@
       "panels": []
     },
     {
-      "type": "timeseries",
-      "id": 21,
-      "title": "Напруга мережі",
-      "description": "Пунктир — межі норми 207…253 В",
-      "datasource": {
-        "type": "influxdb",
-        "uid": "PBDC07BC01591819D"
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 16,
-        "x": 0,
-        "y": 47
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "PBDC07BC01591819D"
-          },
-          "refId": "A",
-          "rawQuery": true,
-          "query": "SELECT mean(\"ac\") AS \"Напруга\" FROM \"logs\" WHERE \"ac\" > 100 AND $timeFilter GROUP BY time($__interval) fill(null)",
-          "resultFormat": "time_series",
-          "alias": "$col"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "suffix: В",
-          "decimals": 0,
-          "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "lineInterpolation": "smooth",
-            "fillOpacity": 8,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": false,
-            "insertNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "thresholdsStyle": {
-              "mode": "dashed"
-            },
-            "axisBorderShow": false,
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.7,
-            "pointSize": 5,
-            "axisSoftMin": null,
-            "lineStyle": {
-              "fill": "solid"
-            }
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#199e70"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              },
-              {
-                "color": "#fab219",
-                "value": 207
-              },
-              {
-                "color": "transparent",
-                "value": 208
-              },
-              {
-                "color": "#fab219",
-                "value": 253
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false,
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none",
-          "hideZeros": false
-        }
-      },
-      "interval": "1m"
-    },
-    {
-      "type": "timeseries",
-      "id": 22,
-      "title": "Навантаження, % від номіналу",
-      "description": "",
-      "datasource": {
-        "type": "influxdb",
-        "uid": "PBDC07BC01591819D"
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 16,
-        "y": 47
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "PBDC07BC01591819D"
-          },
-          "refId": "A",
-          "rawQuery": true,
-          "query": "SELECT mean(\"load_percent\") AS \"Навантаження\" FROM \"logs\" WHERE $timeFilter GROUP BY time($__interval) fill(null)",
-          "resultFormat": "time_series",
-          "alias": "$col"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "decimals": 0,
-          "custom": {
-            "drawStyle": "line",
-            "lineWidth": 2,
-            "lineInterpolation": "smooth",
-            "fillOpacity": 8,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": 180000,
-            "insertNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            },
-            "axisBorderShow": false,
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.7,
-            "pointSize": 5,
-            "axisSoftMin": null,
-            "lineStyle": {
-              "fill": "solid"
-            }
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#3987e5"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              }
-            ]
-          },
-          "min": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false,
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none",
-          "hideZeros": false
-        }
-      },
-      "interval": "1m"
-    },
-    {
-      "type": "timeseries",
-      "id": 23,
-      "title": "Споживання за добу (60 днів)",
-      "description": "Енергія, віддана навантаженню (лічильник інвертора), за джерелом",
-      "datasource": {
-        "type": "influxdb",
-        "uid": "PBDC07BC01591819D"
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 16,
-        "x": 0,
-        "y": 54
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "PBDC07BC01591819D"
-          },
-          "refId": "A",
-          "rawQuery": true,
-          "query": "SELECT sum(\"d\") / 10 AS \"Від мережі\" FROM (SELECT non_negative_difference(last(\"discharge\")) AS d, max(\"ac\") AS ac FROM \"logs\" WHERE $timeFilter GROUP BY time(1m) fill(none)) WHERE \"ac\" >= 100 AND $timeFilter GROUP BY time(1d) fill(0) tz('Europe/Kiev')",
-          "resultFormat": "time_series",
-          "alias": "$col"
-        },
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "PBDC07BC01591819D"
-          },
-          "refId": "B",
-          "rawQuery": true,
-          "query": "SELECT sum(\"d\") / 10 AS \"Від батареї\" FROM (SELECT non_negative_difference(last(\"discharge\")) AS d, max(\"ac\") AS ac FROM \"logs\" WHERE $timeFilter GROUP BY time(1m) fill(none)) WHERE \"ac\" < 100 AND $timeFilter GROUP BY time(1d) fill(0) tz('Europe/Kiev')",
-          "resultFormat": "time_series",
-          "alias": "$col"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "suffix: кВт·год",
-          "decimals": 1,
-          "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 2,
-            "lineInterpolation": "smooth",
-            "fillOpacity": 85,
-            "gradientMode": "none",
-            "showPoints": "never",
-            "spanNulls": false,
-            "insertNulls": false,
-            "stacking": {
-              "mode": "normal",
-              "group": "A"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            },
-            "axisBorderShow": false,
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.7,
-            "pointSize": 5,
-            "axisSoftMin": null,
-            "lineStyle": {
-              "fill": "solid"
-            }
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#6e6e6a"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              }
-            ]
-          },
-          "min": 0
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Від мережі"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#199e70"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Від батареї"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#d95926"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": true,
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none",
-          "hideZeros": false
-        }
-      },
-      "timeFrom": "60d",
-      "hideTimeOverride": true
-    },
-    {
-      "type": "timeseries",
-      "id": 24,
-      "title": "Без світла за добу (30 днів)",
-      "description": "Скільки годин на добу не було мережі",
-      "datasource": {
-        "type": "influxdb",
-        "uid": "PBDC07BC01591819D"
-      },
-      "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 16,
-        "y": 54
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "PBDC07BC01591819D"
-          },
-          "refId": "A",
-          "rawQuery": true,
-          "query": "SELECT count(\"ac\") / 60 AS \"Без світла\" FROM \"logs\" WHERE \"ac\" < 100 AND $timeFilter GROUP BY time(1d) fill(0) tz('Europe/Kiev')",
-          "resultFormat": "time_series",
-          "alias": "$col"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "suffix: год",
-          "decimals": 1,
-          "custom": {
-            "drawStyle": "bars",
-            "lineWidth": 2,
-            "lineInterpolation": "smooth",
-            "fillOpacity": 85,
-            "gradientMode": "none",
-            "showPoints": "never",
-            "spanNulls": false,
-            "insertNulls": false,
-            "stacking": {
-              "mode": "none",
-              "group": "A"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            },
-            "axisBorderShow": false,
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "barWidthFactor": 0.7,
-            "pointSize": 5,
-            "axisSoftMin": null,
-            "lineStyle": {
-              "fill": "solid"
-            }
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#d03b3b"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              }
-            ]
-          },
-          "min": 0
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "showLegend": false,
-          "calcs": []
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none",
-          "hideZeros": false
-        }
-      },
-      "timeFrom": "30d",
-      "hideTimeOverride": true
-    },
-    {
-      "type": "row",
-      "id": 32,
-      "title": "Здоров'я батареї і зв'язку",
-      "collapsed": false,
-      "gridPos": {
-        "h": 1,
-        "w": 24,
-        "x": 0,
-        "y": 61
-      },
-      "panels": []
-    },
-    {
       "type": "stat",
-      "id": 26,
+      "id": 21,
       "title": "Цикли",
       "description": "",
       "datasource": {
@@ -6207,9 +5788,9 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
+        "w": 5,
         "x": 0,
-        "y": 62
+        "y": 47
       },
       "targets": [
         {
@@ -6265,7 +5846,7 @@
     },
     {
       "type": "stat",
-      "id": 27,
+      "id": 22,
       "title": "Здоров'я (SOH)",
       "description": "",
       "datasource": {
@@ -6274,9 +5855,9 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 62
+        "w": 5,
+        "x": 5,
+        "y": 47
       },
       "targets": [
         {
@@ -6339,8 +5920,8 @@
     },
     {
       "type": "stat",
-      "id": 28,
-      "title": "Залишок / номінал",
+      "id": 23,
+      "title": "Номінальна ємність",
       "description": "",
       "datasource": {
         "type": "influxdb",
@@ -6348,9 +5929,9 @@
       },
       "gridPos": {
         "h": 4,
-        "w": 6,
-        "x": 8,
-        "y": 62
+        "w": 4,
+        "x": 10,
+        "y": 47
       },
       "targets": [
         {
@@ -6360,18 +5941,7 @@
           },
           "refId": "A",
           "rawQuery": true,
-          "query": "SELECT last(\"capacity_remaining\") AS \"Залишок\" FROM \"bms\" WHERE $timeFilter",
-          "resultFormat": "time_series",
-          "alias": "$col"
-        },
-        {
-          "datasource": {
-            "type": "influxdb",
-            "uid": "PBDC07BC01591819D"
-          },
-          "refId": "B",
-          "rawQuery": true,
-          "query": "SELECT last(\"capacity_nominal\") AS \"Номінал\" FROM \"bms\" WHERE $timeFilter",
+          "query": "SELECT last(\"capacity_nominal\") FROM \"bms\" WHERE $timeFilter",
           "resultFormat": "time_series",
           "alias": "$col"
         }
@@ -6408,7 +5978,7 @@
         "colorMode": "none",
         "graphMode": "none",
         "justifyMode": "auto",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "orientation": "auto",
         "wideLayout": true,
         "showPercentChange": false,
@@ -6417,7 +5987,7 @@
     },
     {
       "type": "stat",
-      "id": 29,
+      "id": 24,
       "title": "Пройшло через батарею",
       "description": "",
       "datasource": {
@@ -6428,7 +5998,7 @@
         "h": 4,
         "w": 5,
         "x": 14,
-        "y": 62
+        "y": 47
       },
       "targets": [
         {
@@ -6484,7 +6054,7 @@
     },
     {
       "type": "stat",
-      "id": 30,
+      "id": 25,
       "title": "Помилки BMS",
       "description": "",
       "datasource": {
@@ -6495,7 +6065,7 @@
         "h": 4,
         "w": 5,
         "x": 19,
-        "y": 62
+        "y": 47
       },
       "targets": [
         {
@@ -6560,7 +6130,7 @@
     },
     {
       "type": "timeseries",
-      "id": 31,
+      "id": 26,
       "title": "Сигнал BLE і Wi-Fi",
       "description": "",
       "datasource": {
@@ -6571,7 +6141,7 @@
         "h": 6,
         "w": 24,
         "x": 0,
-        "y": 66
+        "y": 51
       },
       "targets": [
         {

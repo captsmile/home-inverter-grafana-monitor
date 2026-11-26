@@ -159,7 +159,7 @@ def ts(title, pos, targets, unit, decimals=0, overrides=None, fill=10, bars=Fals
 
 
 def grid_timeline(pos):
-    p = base("state-timeline", "Мережа", pos,
+    p = base("state-timeline", "Світло: є / немає", pos,
              qs(f'SELECT max("ac") AS "Мережа" {LOGS} GROUP BY time($__interval) fill(previous)'),
              desc="Наявність напруги на вході інвертора. Червоне — відключення.")
     p["interval"] = "1m"
@@ -303,16 +303,20 @@ def flow_chart(pos, show_legend=True):
               desc="Батарея: вище нуля — заряд, нижче — розряд")
 
 
-def energy_bars(pos, show_legend=True):
-    return ts("Споживання за добу · 14 днів", pos, qs(Q_E_GRID, Q_E_BATT), U_KWH, decimals=1, bars=True, stack=True,
-              time_from="14d", show_legend=show_legend,
+def _days(days):
+    return int(days.rstrip("d"))
+
+
+def energy_bars(pos, days="14d", show_legend=True):
+    return ts(f"Споживання за добу · {_days(days)} днів", pos, qs(Q_E_GRID, Q_E_BATT), U_KWH, decimals=1,
+              bars=True, stack=True, time_from=days, show_legend=show_legend,
               overrides=[ov_name("Від мережі", prop("color", fixed(C_GRID))),
                          ov_name("Від батареї", prop("color", fixed(C_BATT)))],
               desc="Енергія, віддана навантаженню (лічильник інвертора), за джерелом")
 
 
 def outage_bars(pos, days="14d"):
-    return ts("Без світла · 14 днів", pos, qs(Q_OUTAGE), U_H, decimals=1, bars=True, time_from=days,
+    return ts(f"Без світла · {_days(days)} днів", pos, qs(Q_OUTAGE), U_H, decimals=1, bars=True, time_from=days,
               color=fixed(S_CRIT), show_legend=False, desc="Скільки годин на добу не було мережі")
 
 
@@ -336,17 +340,17 @@ def desktop():
                 thr=steps(("transparent", None), (S_CRIT, 20)), thr_style="dashed",
                 desc="Пунктир — 20 %"))
     y += 9
-    P.append(energy_bars((0, y, 12, 7)))
-    P.append(outage_bars((12, y, 6, 7)))
-    P.append(ts("Батарея за добу · 14 днів", (18, y, 6, 7), qs(Q_B_IN, Q_B_OUT), U_KWH, decimals=None, bars=True,
-                time_from="14d", overrides=[ov_name("Заряджено", prop("color", fixed(C_GRID))),
+    P.append(energy_bars((0, y, 12, 7), days="30d"))
+    P.append(outage_bars((12, y, 6, 7), days="30d"))
+    P.append(ts("Батарея за добу · 30 днів", (18, y, 6, 7), qs(Q_B_IN, Q_B_OUT), U_KWH, decimals=None, bars=True,
+                time_from="30d", overrides=[ov_name("Заряджено", prop("color", fixed(C_GRID))),
                                             ov_name("Розряджено", prop("color", fixed(C_BATT)))],
                 desc="Скільки енергії зайшло в батарею і вийшло з неї (JK BMS)"))
     y += 7
 
-    # --- Батарея і комірки (згорнуто)
+    # --- Деталі: комірки, напруги, температури
     by = y + 1
-    cells = [
+    details = [
         ts("Комірки: діапазон і середнє", (0, by, 12, 8),
            qs(f'SELECT max("cell_max") AS "Макс", mean("cell_avg") AS "Середня", min("cell_min") AS "Мін" {BMS} GROUP BY time($__interval) fill(null)'),
            U_V, decimals=3, fill=0,
@@ -354,7 +358,6 @@ def desktop():
                               prop("custom.fillOpacity", 22), prop("custom.lineWidth", 1)),
                       ov_name("Мін", prop("color", fixed(C_MUTED)), prop("custom.lineWidth", 1)),
                       ov_name("Середня", prop("color", fixed(C_BATT)))],
-           
            desc="Сіра смуга — від найнижчої до найвищої комірки"),
         ts("Розбаланс", (12, by, 6, 8), qs(Q_DELTA), U_MV, fill=15, color=fixed(C_BATT), mn=0, soft_min=0,
            thr=steps(("transparent", None), (S_WARN, 20), (S_CRIT, 50)), thr_style="dashed", show_legend=False,
@@ -362,14 +365,17 @@ def desktop():
         bargauge("Комірки зараз", (18, by, 6, 8),
                  qs("SELECT " + ", ".join(f'last("cell{i:02d}") AS "{i}"' for i in CELLS) + f" {BMS}"),
                  U_V, 3.0, 3.6, steps((S_CRIT, None), (C_MUTED, 3.05), (S_CRIT, 3.6)), 3),
-        ts("Струм батареї", (0, by + 8, 12, 7), qs(f'SELECT mean("current") AS "Струм" {BMS} GROUP BY time($__interval) fill(null)'),
-           U_A, decimals=1, fill=12, color=fixed(C_BATT), show_legend=False,
-           thr=steps(("transparent", None), (C_MUTED, 0)), thr_style="line", desc="Плюс — заряд, мінус — розряд"),
-        ts("Напруга батареї", (12, by + 8, 12, 7), qs(f'SELECT mean("voltage") AS "BMS" {BMS} GROUP BY time($__interval) fill(null)',
-                                                     f'SELECT mean("bat_volts") AS "Інвертор" {LOGS} GROUP BY time($__interval) fill(null)'),
+        ts("Напруга батареї", (0, by + 8, 12, 7), qs(f'SELECT mean("voltage") AS "BMS" {BMS} GROUP BY time($__interval) fill(null)',
+                                                    f'SELECT mean("bat_volts") AS "Інвертор" {LOGS} GROUP BY time($__interval) fill(null)'),
            U_V, decimals=2, fill=0, interval="1m",
            overrides=[ov_name("BMS", prop("color", fixed(C_BATT))), ov_name("Інвертор", prop("color", fixed(C_MUTED)),
-                                                                            prop("custom.lineStyle", {"fill": "dash", "dash": [6, 4]}))]),
+                                                                            prop("custom.lineStyle", {"fill": "dash", "dash": [6, 4]}))],
+           desc="Суцільна — BMS, пунктир — як бачить інвертор"),
+        ts("Напруга мережі", (12, by + 8, 12, 7),
+           qs(f'SELECT mean("ac") AS "Напруга" FROM "logs" WHERE "ac" > 100 AND $timeFilter GROUP BY time($__interval) fill(null)'),
+           U_V, interval="1m", fill=8, color=fixed(C_GRID), span=False, show_legend=False,
+           thr=steps(("transparent", None), (S_WARN, 207), ("transparent", 208), (S_WARN, 253)), thr_style="dashed",
+           desc="Пунктир — межі норми 207…253 В"),
         ts("Температури", (0, by + 15, 16, 7),
            [q(f'SELECT mean("temp1") AS "Батарея 1", mean("temp2") AS "Батарея 2", mean("temp_mos") AS "BMS" {BMS} GROUP BY time($__interval) fill(null)', "A"),
             q(f'SELECT mean("temp") AS "Інвертор" {LOGS} GROUP BY time($__interval) fill(null)', "B")],
@@ -381,36 +387,15 @@ def desktop():
                  U_MOHM, 0, 150, steps((C_MUTED, None), (S_WARN, 90), (S_CRIT, 120)), 0,
                  desc="Опір дротів від BMS до комірок; ріст — ознака ослаблого контакту"),
     ]
-    y = section(P, "Батарея і комірки", y, cells)
+    y = section(P, "Деталі: комірки, напруги, температури", y, details)
 
-    # --- Мережа і споживання (згорнуто)
-    gy = y + 1
-    grid = [
-        ts("Напруга мережі", (0, gy, 16, 7),
-           qs(f'SELECT mean("ac") AS "Напруга" FROM "logs" WHERE "ac" > 100 AND $timeFilter GROUP BY time($__interval) fill(null)'),
-           U_V, interval="1m", fill=8, color=fixed(C_GRID), span=False, show_legend=False,
-           thr=steps(("transparent", None), (S_WARN, 207), ("transparent", 208), (S_WARN, 253)), thr_style="dashed",
-           desc="Пунктир — межі норми 207…253 В"),
-        ts("Навантаження, % від номіналу", (16, gy, 8, 7),
-           qs(f'SELECT mean("load_percent") AS "Навантаження" {LOGS} GROUP BY time($__interval) fill(null)'),
-           "percent", interval="1m", fill=8, color=fixed(C_LOAD), mn=0, show_legend=False),
-        energy_bars((0, gy + 7, 16, 7)),
-        outage_bars((16, gy + 7, 8, 7), days="30d"),
-    ]
-    grid[2]["timeFrom"] = "60d"
-    grid[2]["title"] = "Споживання за добу (60 днів)"
-    grid[3]["title"] = "Без світла за добу (30 днів)"
-    y = section(P, "Мережа і споживання — історія", y, grid)
-
-    # --- Здоров'я (згорнуто)
+    # --- Здоров'я
     hy = y + 1
     health = [
-        stat("Цикли", (0, hy, 4, 4), qs(f'SELECT last("cycles") {BMS}'), "none", spark=False),
-        stat("Здоров'я (SOH)", (4, hy, 4, 4), qs(f'SELECT last("soh") {BMS}'), "percent", spark=False,
+        stat("Цикли", (0, hy, 5, 4), qs(f'SELECT last("cycles") {BMS}'), "none", spark=False),
+        stat("Здоров'я (SOH)", (5, hy, 5, 4), qs(f'SELECT last("soh") {BMS}'), "percent", spark=False,
              thr=steps((S_CRIT, None), (S_WARN, 70), (TEXT, 85))),
-        stat("Залишок / номінал", (8, hy, 6, 4),
-             [q(f'SELECT last("capacity_remaining") AS "Залишок" {BMS}', "A"),
-              q(f'SELECT last("capacity_nominal") AS "Номінал" {BMS}', "B")], U_AH, spark=False, show_name=True),
+        stat("Номінальна ємність", (10, hy, 4, 4), qs(f'SELECT last("capacity_nominal") {BMS}'), U_AH, spark=False),
         stat("Пройшло через батарею", (14, hy, 5, 4), qs(f'SELECT last("cycle_capacity") {BMS}'), U_AH, spark=False),
         stat("Помилки BMS", (19, hy, 5, 4), qs(f'SELECT last("errors") {BMS}'), "none", spark=False,
              thr=steps((S_CRIT, None)), mappings=[{"type": "value", "options": {"0": {"text": "Немає", "color": TEXT}}}]),
@@ -517,8 +502,8 @@ TILE_TO_CHART = {
     "Мережа": "Напруга мережі",
     "Прогноз": "Заряд батареї",
     "Розбаланс комірок": "Комірки: діапазон і середнє",
-    "Без світла за добу": "Без світла за добу (30 днів)",
-    "Споживання за добу": "Споживання за добу (60 днів)",
+    "Без світла за добу": "Без світла · 30 днів",
+    "Споживання за добу": "Споживання за добу · 30 днів",
 }
 for p in all_panels(desk):
     if p["type"] == "stat" and p["title"] in TILE_TO_CHART:
@@ -537,12 +522,12 @@ for p in all_panels(mob):
     elif p["title"] == "" and p["type"] == "stat":
         is_batt = "Заряджається" in p["targets"][0]["query"]
         p["fieldConfig"]["defaults"]["links"] = chart_link("Навантаження і батарея" if is_batt else "Заряд батареї")
-    elif p["title"] == "Мережа":
+    elif p["title"] == "Світло: є / немає":
         p["fieldConfig"]["defaults"]["links"] = chart_link("Напруга мережі")
     elif p["title"].startswith("Споживання"):
-        p["fieldConfig"]["defaults"]["links"] = chart_link("Споживання за добу (60 днів)")
+        p["fieldConfig"]["defaults"]["links"] = chart_link("Споживання за добу · 30 днів")
     elif p["title"].startswith("Без світла"):
-        p["fieldConfig"]["defaults"]["links"] = chart_link("Без світла за добу (30 днів)")
+        p["fieldConfig"]["defaults"]["links"] = chart_link("Без світла · 30 днів")
 
 for name, d in (("energy-system.json", desk), ("energy-mobile.json", mob)):
     path = os.path.join(out_dir, name)
